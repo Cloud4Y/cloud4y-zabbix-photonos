@@ -1,0 +1,18 @@
+# Log rotation for Zabbix Agent 2 on Photon OS 4.
+# Installed by install.sh to /etc/logrotate.d/zabbix-agent2
+#
+# The agent RPM normally ships this under /etc/logrotate.d, but we only copy
+# /etc/zabbix from the package, so we add it explicitly here.
+
+/var/log/zabbix/zabbix_agent2.log {
+    weekly
+    rotate 12
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 zabbix zabbix
+    postrotate
+        /bin/kill -HUP `cat /run/zabbix/zabbix_agent2.pid 2>/dev/null` 2>/dev/null || true
+    endscript
+}

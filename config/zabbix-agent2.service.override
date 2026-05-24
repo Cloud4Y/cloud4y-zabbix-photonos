@@ -1,0 +1,18 @@
+# systemd drop-in override for zabbix-agent2.
+# systemd drop-in override для zabbix-agent2.
+#
+# Installed by install.sh to / Ставится install.sh в:
+#   /etc/systemd/system/zabbix-agent2.service.d/override.conf
+#
+# @LD_PATH@ is substituted by install.sh with the real library path
+# (default: /etc/zabbix/libs/usr/lib64).
+# @LD_PATH@ подставляется install.sh реальным путём к библиотекам.
+#
+# This makes the portable OpenSSL 1.1 / PCRE2 libraries visible ONLY to the
+# agent service, leaving the appliance's own system libraries untouched.
+# Портативные библиотеки видит ТОЛЬКО служба агента; системные не затрагиваются.
+
+[Service]
+Environment="LD_LIBRARY_PATH=@LD_PATH@"
+RuntimeDirectory=zabbix
+RuntimeDirectoryMode=0755

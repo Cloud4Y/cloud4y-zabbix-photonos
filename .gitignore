@@ -1,0 +1,6 @@
+# Downloaded RPMs and extracted artifacts must never be committed —
+# they are third-party binaries under their own licenses.
+zbx-portable/
+*.rpm
+*.so
+*.so.*
